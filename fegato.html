@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Autovalutazione del Fegato</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: #4CAF50; }
+    .segnale { margin-bottom: 10px; }
+    .risultato { margin-top: 20px; font-weight: bold; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Autovalutazione del Fegato - Score Giornaliero</h1>
+
+  <form id="fegatoForm">
+    <div class="segnale">Energia stabile durante il giorno:
+      <select name="energia">
+        <option value="2">Buona</option>
+        <option value="1">Normale</option>
+        <option value="-2">Scarsa</option>
+      </select>
+    </div>
+
+    <div class="segnale">Appetito:
+      <select name="appetito">
+        <option value="2">Buono</option>
+        <option value="1">Normale</option>
+        <option value="-1">Scarso</option>
+      </select>
+    </div>
+
+    <div class="segnale">Sonno regolare:
+      <select name="sonno">
+        <option value="2">Sì</option>
+        <option value="1">Normale</option>
+        <option value="-1">Disturbato</option>
+      </select>
+    </div>
+
+    <div class="segnale">Memoria e lucidità mentale:
+      <select name="lucidita">
+        <option value="2">Normale</option>
+        <option value="0">Leggermente rallentata</option>
+        <option value="-3">Confusa</option>
+      </select>
+    </div>
+
+    <div class="segnale">Gonfiore addominale:
+      <select name="gonfiore">
+        <option value="2">Assente</option>
+        <option value="0">Lieve</option>
+        <option value="-3">Marcato</option>
+      </select>
+    </div>
+
+    <div class="segnale">Colore normale di urine e feci:
+      <select name="colore">
+        <option value="2">Normale</option>
+        <option value="-2">Alterato</option>
+      </select>
+    </div>
+
+    <div class="segnale">Prurito:
+      <select name="prurito">
+        <option value="2">Assente</option>
+        <option value="0">Lieve</option>
+        <option value="-2">Intenso</option>
+      </select>
+    </div>
+
+    <div class="segnale">Nausea dopo i pasti:
+      <select name="nausea">
+        <option value="2">Assente</option>
+        <option value="0">Saltuaria</option>
+        <option value="-2">Presente</option>
+      </select>
+    </div>
+
+    <div class="segnale">Ittero (pelle o occhi gialli):
+      <select name="ittero">
+        <option value="2">Assente</option>
+        <option value="-3">Presente</option>
+      </select>
+    </div>
+
+    <div class="segnale">Gonfiore a gambe o piedi:
+      <select name="gambe">
+        <option value="2">Assente</option>
+        <option value="0">Lieve</option>
+        <option value="-2">Marcato</option>
+      </select>
+    </div>
+
+    <div class="segnale">Lividi o sanguinamenti spontanei:
+      <select name="sanguinamenti">
+        <option value="2">Assenti</option>
+        <option value="-2">Presenti</option>
+      </select>
+    </div>
+
+    <div class="segnale">Peso corporeo:
+      <select name="peso">
+        <option value="2">Stabile</option>
+        <option value="0">Lieve calo</option>
+        <option value="-3">Calo marcato</option>
+      </select>
+    </div>
+
+    <button type="button" onclick="calcolaScore()">Calcola Score</button>
+  </form>
+
+  <div class="risultato" id="risultato"></div>
+
+  <script>
+    function calcolaScore() {
+      const form = document.forms['fegatoForm'];
+      let score = 0;
+      for (let el of form.elements) {
+        if (el.value !== undefined && el.value !== '') {
+          score += parseInt(el.value);
+        }
+      }
+      let interpretazione = "";
+      if (score >= 20) {
+        interpretazione = "Quadro ottimale e stabile.";
+      } else if (score >= 12) {
+        interpretazione = "Buono, con piccoli aspetti da osservare.";
+      } else if (score >= 5) {
+        interpretazione = "Equilibrio fragile, serve attenzione.";
+      } else if (score >= 0) {
+        interpretazione = "Alert clinico: monitorare più spesso.";
+      } else {
+        interpretazione = "Avviso importante: contattare il medico.";
+      }
+      document.getElementById('risultato').innerText = `Score finale: ${score}\nInterpretazione: ${interpretazione}`;
+    }
+  </script>
+</body>
+</html>
